@@ -65,10 +65,11 @@ function dropSlot(geo, pinnedCount, from, x) {
     return slot
 }
 
-// Uniform scale so the dock fits its screen edge (`edgeLength` long) and suits the resolution.
+// Uniform scale so the dock fits its screen edge (`edgeLength` long); autoScale only shrinks on
+// sub-1080p screens, since a higher resolution usually means a bigger panel, not smaller pixels.
 function scaleFor(screenW, screenH, edgeLength, needLength, edgeGap, autoScale) {
     const byResolution = autoScale
-        ? Math.max(0.55, Math.min(1.5, Math.min(screenW / 1920, screenH / 1080))) : 1
+        ? Math.max(0.55, Math.min(1, screenW / 1920, screenH / 1080)) : 1
     const toFit = needLength > 0 ? (edgeLength - 2 * edgeGap) / needLength : 1
     return Math.min(byResolution, toFit)
 }
