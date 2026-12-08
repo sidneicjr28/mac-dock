@@ -16,6 +16,7 @@ var values = {
     blurStrength: 4,
     rimOpacity: 1,
     showRunning: true,
+    showDots: true,
     position: "bottom",   // bottom | left | right | top
     autoHide: false,
     screen: ""            // output name; empty = every screen

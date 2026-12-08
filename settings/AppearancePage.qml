@@ -38,6 +38,7 @@ ScrollView {
 
         SectionTitle { text: "Behavior" }
         SwitchSetting { config: page.config; key: "showRunning"; label: "Show running apps" }
+        SwitchSetting { config: page.config; key: "showDots"; label: "Show open-app dots" }
         SwitchSetting { config: page.config; key: "autoHide"; label: "Auto-hide"; hint: "point at the screen edge to show" }
 
         SectionTitle { text: "Placement" }

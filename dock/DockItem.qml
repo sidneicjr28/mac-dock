@@ -68,7 +68,7 @@ Item {
 
     // Running indicator, between the icon and the screen edge.
     Rectangle {
-        visible: root.running
+        visible: root.running && root.dockModel.config.showDots
         width: 5; height: 5; radius: 2.5
         color: Qt.rgba(1, 1, 1, 0.9)
         x: root.edge === "left" ? -width : root.edge === "right" ? parent.width : (parent.width - width) / 2
