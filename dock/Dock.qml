@@ -151,6 +151,8 @@ PanelWindow {
         if (it) actions.push(it.pinned
             ? { text: "Unpin from Dock", run: () => model.unpin(it.id) }
             : { text: "Keep in Dock", run: () => model.pin(it.id) })
+        if (it && tracker.windowsOf(it.id).length)
+            actions.push({ text: "Quit", run: () => model.quit(it.id) })
         actions.push({ text: "Dock Settings…", run: () => dock.openSettings() })
         const slot = index >= 0 ? slots.itemAt(index) : null
         const at = slot ? alongOf(slot.x + slot.width / 2, slot.y + slot.height / 2) : pointerAlong

@@ -44,6 +44,8 @@ QtObject {
         if (!appWindows.length) launched(id)
     }
 
+    function quit(id) { for (const w of tracker.windowsOf(id)) tracker.close(w) }
+
     // Each app gets its own systemd scope; otherwise it inherits the dock's cgroup and system
     // monitors count its memory as the dock's.
     function launch(entry) {

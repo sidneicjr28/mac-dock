@@ -23,6 +23,7 @@ Scope {
 
     function activate(w) { bridge.write(`activate ${w.uuid}\n`) }
     function minimize(w) { bridge.write(`minimize ${w.uuid}\n`) }
+    function close(w) { bridge.write(`close ${w.uuid}\n`) }
 
     // macOS-like click: raise the app, cycle through its windows, or minimize its only window.
     function focusOrCycle(appWindows) {
