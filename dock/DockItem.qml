@@ -71,8 +71,8 @@ Item {
         visible: root.running
         width: 5; height: 5; radius: 2.5
         color: Qt.rgba(1, 1, 1, 0.9)
-        x: root.edge === "left" ? -width - 2 : root.edge === "right" ? parent.width + 2 : (parent.width - width) / 2
-        y: root.edge === "top" ? -height - 2 : root.edge === "bottom" ? parent.height + 2 : (parent.height - height) / 2
+        x: root.edge === "left" ? -width : root.edge === "right" ? parent.width : (parent.width - width) / 2
+        y: root.edge === "top" ? -height : root.edge === "bottom" ? parent.height : (parent.height - height) / 2
     }
 
     SequentialAnimation {
