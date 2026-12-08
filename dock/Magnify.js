@@ -6,6 +6,18 @@
 // Sizes come from the cursor's distance to each slot's *rest* centre (unmagnified layout),
 // so magnification never feeds back into itself.
 
+// Magnification bell width, as a multiple of the icon size.
+var sigmaRatio = 1.3
+
+// How many icon-size extras the dock grows by at most while hovered: the sum of the bell over
+// every slot when the pointer sits on one icon.
+function growthFactor(iconSize, spacing, count) {
+    const step = iconSize + spacing, sigma = iconSize * sigmaRatio
+    let g = 0
+    for (let k = -count; k <= count; k++) g += Math.exp(-(k * step) * (k * step) / (2 * sigma * sigma))
+    return g
+}
+
 // order: item indices in display order; restWidth(i): unmagnified width of item i;
 // magnifies(i): whether item i grows; p: { width, spacing, pad, extra, sigma, mouseX, amount }.
 function layout(order, restWidth, magnifies, p) {

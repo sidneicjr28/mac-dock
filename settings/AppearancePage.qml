@@ -18,6 +18,7 @@ ScrollView {
         SliderSetting { config: page.config; key: "padding"; label: "Dock padding"; from: 2; to: 24; stepSize: 1 }
         SliderSetting { config: page.config; key: "spacing"; label: "Icon spacing"; from: 0; to: 24; stepSize: 1 }
         SliderSetting { config: page.config; key: "margin"; label: "Distance from edge"; from: 0; to: 40; stepSize: 1 }
+        SliderSetting { config: page.config; key: "edgePadding"; label: "Screen edge padding"; from: 0; to: 200; stepSize: 1 }
         SliderSetting { config: page.config; key: "cornerRadius"; label: "Corner radius"; from: 0; to: 40; stepSize: 1 }
         SwitchSetting { config: page.config; key: "autoScale"; label: "Auto-scale per screen"; hint: "shrinks on low-res screens" }
 

@@ -42,15 +42,17 @@ PanelWindow {
     }
 
     // ---- sizing: config values scaled per screen (resolution + fit-to-edge) ----
-    readonly property int edgeGap: 16
     readonly property int separatorRest: 13
     readonly property real sizeScale: {
         const seps = items.filter(it => it.sep).length
         const n = items.length
         const need = (n - seps) * config.iconSize + seps * separatorRest
             + Math.max(0, n - 1) * config.spacing + 2 * config.padding
+        // Fit the hovered (magnified) dock, so the end icons never grow off-screen.
+        const growth = Magnify.growthFactor(config.iconSize, config.spacing, n - seps)
+            * config.iconSize * Math.max(0, config.magnification - 1)
         return Magnify.scaleFor(screen.width, screen.height, vertical ? screen.height : screen.width,
-            need, edgeGap, config.autoScale)
+            need + growth, config.edgePadding, config.autoScale)
     }
     readonly property int iconSize: Math.max(16, Math.round(config.iconSize * sizeScale))
     readonly property int maxIconSize: Math.round(iconSize * Math.max(1, config.magnification))
@@ -128,7 +130,7 @@ PanelWindow {
         Magnify.dragOrder(items.length, dragFrom, dragTo),
         i => items[i].sep ? separatorWidth : iconSize,
         i => !items[i].sep,
-        { width: length, spacing, pad, extra, sigma: iconSize * 1.3,
+        { width: length, spacing, pad, extra, sigma: iconSize * Magnify.sigmaRatio,
           mouseX: pointerAlong, amount: hoverAmount })
 
     readonly property int barAlong: Math.round(geo.left)

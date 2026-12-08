@@ -8,6 +8,7 @@ var values = {
     padding: 8,
     spacing: 6,
     margin: 6,
+    edgePadding: 16,
     cornerRadius: 22,
     autoScale: true,
     bgColor: "#000000",

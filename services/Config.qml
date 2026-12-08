@@ -34,6 +34,7 @@ Scope {
             property int padding: Defaults.values.padding
             property int spacing: Defaults.values.spacing
             property int margin: Defaults.values.margin
+            property int edgePadding: Defaults.values.edgePadding
             property int cornerRadius: Defaults.values.cornerRadius
             property bool autoScale: Defaults.values.autoScale
             property string bgColor: Defaults.values.bgColor
