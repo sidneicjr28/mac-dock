@@ -1,13 +1,14 @@
 import Quickshell
 import QtQuick
 
-// What the dock shows: pinned apps (grouped by separators) followed by unpinned running apps.
+// What the dock shows: pinned apps (grouped by separators), then frequent and running unpinned apps.
 // Items: { id, pinned, sep }. Owns every change to the pinned list.
 QtObject {
     id: root
     required property var config     // Config.values
     required property var catalog
     required property var tracker
+    required property var usage      // UsageStats
 
     readonly property string separator: "|"
 
@@ -22,7 +23,16 @@ QtObject {
         }
         if (out.length && out[out.length - 1].sep) out.pop()
 
-        const unpinnedRunning = config.showRunning ? tracker.runningKeys.filter(k => !pinned.includes(k)) : []
+        const frequent = config.showFrequent
+            ? usage.ranked.filter(id => !pinned.includes(id) && catalog.entryFor(id)).slice(0, config.frequentCount)
+            : []
+        if (frequent.length) {
+            out.push({ id: "__frequent", pinned: false, sep: true })
+            for (const id of frequent) out.push({ id, pinned: false, sep: false })
+        }
+
+        const unpinnedRunning = config.showRunning
+            ? tracker.runningKeys.filter(k => !pinned.includes(k) && !frequent.includes(k)) : []
         if (unpinnedRunning.length) {
             out.push({ id: "__running", pinned: false, sep: true })
             for (const id of unpinnedRunning) out.push({ id, pinned: false, sep: false })

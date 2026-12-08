@@ -11,7 +11,8 @@ ShellRoot {
     Config { id: appConfig }
     AppCatalog { id: appCatalog }
     WindowTracker { id: windowTracker; catalog: appCatalog }
-    DockModel { id: dockModel; config: appConfig.values; catalog: appCatalog; tracker: windowTracker }
+    DockModel { id: dockModel; config: appConfig.values; catalog: appCatalog; tracker: windowTracker; usage: usageStats }
+    UsageStats { id: usageStats; tracker: windowTracker }
 
     GlassProcess {}
     KwinGlassSync { config: appConfig.values }

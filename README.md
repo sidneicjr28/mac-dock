@@ -23,6 +23,7 @@ A macOS-style glass dock for **KDE Plasma 6 (Wayland)**, built with [Quickshell]
 - Real background blur through KWin's Glass effect (or KDE's built-in Blur), with a glass highlight rim
 - Per-screen auto-scaling for lower-resolution monitors
 - Super+1…9 open (or focus/cycle) the first nine apps on the dock
+- Optional "frequent apps" section: the most opened unpinned apps, after a separator
 - Right-click menu (pin/unpin, quit, settings) and a settings window (size, magnification, colors, blur, placement, apps)
 
 ## Requirements

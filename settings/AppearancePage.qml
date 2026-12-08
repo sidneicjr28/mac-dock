@@ -39,6 +39,8 @@ ScrollView {
         SectionTitle { text: "Behavior" }
         SwitchSetting { config: page.config; key: "showRunning"; label: "Show running apps" }
         SwitchSetting { config: page.config; key: "showDots"; label: "Show open-app dots" }
+        SwitchSetting { config: page.config; key: "showFrequent"; label: "Show frequent apps"; hint: "most opened unpinned apps, after a separator" }
+        SliderSetting { config: page.config; key: "frequentCount"; label: "Frequent apps"; from: 1; to: 10; stepSize: 1; enabled: page.config.showFrequent }
         SwitchSetting { config: page.config; key: "autoHide"; label: "Auto-hide"; hint: "point at the screen edge to show" }
 
         SectionTitle { text: "Placement" }

@@ -17,6 +17,8 @@ var values = {
     rimOpacity: 1,
     showRunning: true,
     showDots: true,
+    showFrequent: false,
+    frequentCount: 3,
     position: "bottom",   // bottom | left | right | top
     autoHide: false,
     screen: ""            // output name; empty = every screen
