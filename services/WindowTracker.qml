@@ -10,16 +10,21 @@ Scope {
 
     property var windows: []
 
+    // The dock's own settings window, which Quickshell gives the generic app_id "org.quickshell".
+    function keyOf(w) {
+        return w.appId === "org.quickshell" && w.title === "Dock Settings" ? catalog.selfId : catalog.keyForAppId(w.appId)
+    }
+
     readonly property var runningKeys: {
         const keys = []
         for (const w of windows) {
-            const key = catalog.keyForAppId(w.appId)
+            const key = keyOf(w)
             if (key && !keys.includes(key)) keys.push(key)
         }
         return keys
     }
 
-    function windowsOf(key) { return windows.filter(w => catalog.keyForAppId(w.appId) === key) }
+    function windowsOf(key) { return windows.filter(w => keyOf(w) === key) }
 
     function activate(w) { bridge.write(`activate ${w.uuid}\n`) }
     function minimize(w) { bridge.write(`minimize ${w.uuid}\n`) }

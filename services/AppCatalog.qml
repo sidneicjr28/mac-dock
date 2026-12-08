@@ -4,6 +4,7 @@ import QtQuick
 // Resolves app ids (desktop-file ids or Wayland app_ids) to desktop entries and icons.
 QtObject {
     readonly property string fallbackIcon: "application-x-executable"
+    readonly property string selfId: "mac-dock"
 
     function normalize(id) { return (id || "").replace(/\.desktop$/, "") }
 
@@ -16,6 +17,8 @@ QtObject {
     }
 
     function iconFor(id) {
+        // Installed packages ship the logo as the "mac-dock" icon; a git checkout has it in docs/.
+        if (id === selfId) return Quickshell.iconPath(selfId, true) || Quickshell.shellPath("docs/logo.png")
         return Quickshell.iconPath(entryFor(id)?.icon ?? id, fallbackIcon)
     }
 
