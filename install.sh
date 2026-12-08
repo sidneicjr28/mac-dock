@@ -111,7 +111,7 @@ Type=Application
 Name=Mac Dock
 Comment=macOS-style dock
 Exec=qs -n -p $INSTALL_DIR
-Icon=user-desktop
+Icon=$INSTALL_DIR/docs/logo.png
 X-KDE-autostart-phase=2
 EOF
     info "Created $AUTOSTART"
