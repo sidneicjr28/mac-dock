@@ -15,6 +15,8 @@ A macOS-style glass dock for **KDE Plasma 6 (Wayland)**, built with [Quickshell]
 
 ![Icon magnification on hover](docs/dock-hover.gif)
 
+<p align="center"><img src="docs/settings.png" alt="Dock Settings window" width="620"></p>
+
 - Gaussian icon magnification on hover, launch bounce, running-app dots
 - Bottom, left, right or top of the screen; optional auto-hide
 - On every monitor or just one
