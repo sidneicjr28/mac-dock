@@ -40,8 +40,19 @@ QtObject {
         if (appWindows.length && !newInstance) return tracker.focusOrCycle(appWindows)
         const entry = catalog.entryFor(id)
         if (!entry) return console.warn("No desktop entry to launch for", id)
-        entry.execute()
+        launch(entry)
         if (!appWindows.length) launched(id)
+    }
+
+    // Each app gets its own systemd scope; otherwise it inherits the dock's cgroup and system
+    // monitors count its memory as the dock's.
+    function launch(entry) {
+        if (entry.runInTerminal || !entry.command.length) return entry.execute()
+        const unit = `app-mac_dock-${entry.id.replace(/[^A-Za-z0-9_.-]/g, "_")}-${Date.now()}.scope`
+        Quickshell.execDetached(["sh", "-c",
+            'cd "$1" 2>/dev/null; shift; if command -v systemd-run >/dev/null; '
+            + 'then exec systemd-run --user --scope --quiet --slice=app.slice --unit="$0" -- "$@"; else exec "$@"; fi',
+            unit, entry.workingDirectory || Quickshell.env("HOME"), ...Array.from(entry.command)])
     }
 
     // Super+N: the Nth app on the dock (1-based, separators skipped).
