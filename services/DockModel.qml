@@ -28,7 +28,7 @@ QtObject {
             : []
         if (frequent.length) {
             out.push({ id: "__frequent", pinned: false, sep: true })
-            for (const id of frequent) out.push({ id, pinned: false, sep: false })
+            for (const id of frequent) out.push({ id, pinned: false, sep: false, frequent: true })
         }
 
         const unpinnedRunning = config.showRunning
@@ -53,6 +53,8 @@ QtObject {
         launch(entry)
         if (!appWindows.length) launched(id)
     }
+
+    function forgetFrequent(id) { usage.forget(id) }
 
     function quit(id) { for (const w of tracker.windowsOf(id)) tracker.close(w) }
 

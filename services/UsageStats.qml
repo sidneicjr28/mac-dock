@@ -16,6 +16,12 @@ Scope {
         return Object.keys(counts).sort((a, b) => counts[b] - counts[a])
     }
 
+    function forget(id) {
+        const counts = Object.assign({}, adapter.counts)
+        delete counts[id]
+        adapter.counts = counts
+    }
+
     Connections {
         target: root.tracker
         function onRunningKeysChanged() {

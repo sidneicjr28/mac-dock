@@ -151,6 +151,7 @@ PanelWindow {
         if (it) actions.push(it.pinned
             ? { text: "Unpin from Dock", run: () => model.unpin(it.id) }
             : { text: "Keep in Dock", run: () => model.pin(it.id) })
+        if (it?.frequent) actions.push({ text: "Remove from Frequent", run: () => model.forgetFrequent(it.id) })
         if (it && tracker.windowsOf(it.id).length)
             actions.push({ text: "Quit", run: () => model.quit(it.id) })
         actions.push({ text: "Dock Settings…", run: () => dock.openSettings() })
