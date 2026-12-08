@@ -1,38 +1,52 @@
+import Quickshell
 import QtQuick
-import QtQuick.Controls.Fusion
 import QtQuick.Layouts
 
 ColumnLayout {
     id: page
     readonly property string author: "sidneicjr28"
     readonly property string profileUrl: "https://github.com/sidneicjr28"
-    spacing: 10
-
-    SystemPalette { id: pal }
+    spacing: 6
 
     Item { Layout.fillHeight: true }
-    Label {
+    Image {
         Layout.alignment: Qt.AlignHCenter
-        text: "Mac Dock"
-        font.pixelSize: 26
-        font.bold: true
+        Layout.preferredWidth: 96
+        Layout.preferredHeight: 96
+        visible: status === Image.Ready
+        source: Quickshell.shellPath("docs/logo.png")
+        sourceSize: Qt.size(192, 192)
+        smooth: true
+        mipmap: true
     }
-    Label {
+    Text {
+        Layout.alignment: Qt.AlignHCenter
+        Layout.topMargin: 6
+        text: "Mac Dock"
+        color: Theme.text
+        font.pixelSize: 22
+        font.weight: Font.Bold
+    }
+    Text {
         Layout.alignment: Qt.AlignHCenter
         text: "A macOS-style glass dock for KDE Plasma, built with Quickshell."
-        opacity: 0.7
+        color: Theme.secondary
+        font.pixelSize: Theme.fontSize
     }
-    Label {
+    Text {
         Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: 12
+        Layout.topMargin: 14
         text: `Created by <b>${page.author}</b>`
         textFormat: Text.StyledText
+        color: Theme.text
+        font.pixelSize: Theme.fontSize
     }
-    Label {
+    Text {
         Layout.alignment: Qt.AlignHCenter
         text: `<a href="${page.profileUrl}">${page.profileUrl.replace("https://", "")}</a>`
         textFormat: Text.StyledText
-        linkColor: pal.highlight
+        linkColor: Theme.accent
+        font.pixelSize: Theme.fontSize
         onLinkActivated: link => Qt.openUrlExternally(link)
         HoverHandler { cursorShape: Qt.PointingHandCursor }
     }

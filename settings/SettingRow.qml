@@ -1,11 +1,48 @@
 import QtQuick
-import QtQuick.Controls.Fusion
 import QtQuick.Layouts
 
-// A labelled row; children are laid out to the right of the label.
-RowLayout {
+// One row of a Card: title (and optional hint) on the left, controls on the right.
+// `stretch` lets a control (a slider) take the free width instead of hugging the right edge.
+Item {
+    id: row
     property alias label: caption.text
+    property string hint: ""
+    property bool stretch: false
+    property int labelWidth: 200
+    default property alias controls: trailing.data
+    readonly property bool first: !parent || parent.children[0] === row
+
     Layout.fillWidth: true
-    spacing: 12
-    Label { id: caption; Layout.preferredWidth: 150 }
+    implicitHeight: Math.max(40, texts.implicitHeight + 18, trailing.implicitHeight + 14)
+    opacity: enabled ? 1 : 0.4
+
+    Rectangle {
+        visible: !row.first
+        anchors { top: parent.top; left: parent.left; right: parent.right; leftMargin: 12; rightMargin: 12 }
+        height: 1
+        color: Theme.divider
+    }
+
+    ColumnLayout {
+        id: texts
+        anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
+        width: row.labelWidth
+        spacing: 1
+        Text { id: caption; color: Theme.text; font.pixelSize: Theme.fontSize; Layout.fillWidth: true; elide: Text.ElideRight }
+        Text {
+            visible: !!row.hint
+            text: row.hint
+            color: Theme.secondary
+            font.pixelSize: Theme.smallFontSize
+            wrapMode: Text.WordWrap
+            Layout.fillWidth: true
+        }
+    }
+
+    RowLayout {
+        id: trailing
+        anchors { left: texts.right; leftMargin: 12; right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
+        spacing: 8
+        Item { Layout.fillWidth: true; visible: !row.stretch }
+    }
 }

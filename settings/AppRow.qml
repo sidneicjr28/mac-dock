@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls.Fusion
 import QtQuick.Layouts
 
 // Icon + name row used by the app lists; extra children (buttons) go on the right.
@@ -7,17 +6,20 @@ RowLayout {
     id: row
     property alias icon: image.source
     property alias text: name.text
+    property alias textColor: name.color
     property int iconSize: 24
     default property alias trailing: tail.data
-    spacing: 8
+    spacing: 10
 
     Image {
         id: image
         visible: source != ""
-        sourceSize: Qt.size(row.iconSize, row.iconSize)
+        sourceSize: Qt.size(row.iconSize * 2, row.iconSize * 2)
         Layout.preferredWidth: row.iconSize
         Layout.preferredHeight: row.iconSize
+        smooth: true
+        mipmap: true
     }
-    Label { id: name; Layout.fillWidth: true; elide: Text.ElideRight }
-    RowLayout { id: tail; spacing: 0 }
+    Text { id: name; Layout.fillWidth: true; elide: Text.ElideRight; color: Theme.text; font.pixelSize: Theme.fontSize }
+    RowLayout { id: tail; spacing: 2 }
 }
