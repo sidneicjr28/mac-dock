@@ -55,6 +55,50 @@ Scope {
     // For theme authors: re-read the files and apply the active theme's values again.
     function reloadAndApply() { reload(() => root.revert()) }
 
+    // ---- preview: try a theme on the dock without committing to it ----
+    // While previewing, the config holds the previewed theme; `committed` remembers what to go
+    // back to: { theme, values (every theme key), modified }.
+    property var committed: null
+    property string previewId: ""
+    readonly property bool previewing: committed !== null
+
+    function preview(id) {
+        const theme = all.find(t => t.id === id)
+        if (!theme) return
+        if (!previewing) {
+            if (id === active.id && !modified) return
+            committed = { theme: active, values: config.themeSnapshot(), modified }
+        } else if (id === committed.theme.id) {
+            cancelPreview()    // back to exactly what was there, unsaved tweaks included
+            return
+        }
+        previewId = id
+        config.applyTheme(theme.id, theme.values)
+    }
+
+    function cancelPreview() {
+        if (!previewing) return
+        const c = committed
+        committed = null
+        previewId = ""
+        config.applyTheme(c.theme.id, c.values)
+    }
+
+    // Keeps the previewed theme. Tweaks made before previewing are saved as "Unsaved changes".
+    function commitPreview() {
+        if (!previewing) return
+        const c = committed
+        committed = null
+        previewId = ""
+        if (c.modified) saveSnapshot(autosaveName, autosaveId(), () => {}, c.values, c.theme)
+    }
+
+    // Forget the preview without restoring (something else rewrote the settings).
+    function discardPreview() {
+        committed = null
+        previewId = ""
+    }
+
     // Unsaved edits are kept as the "Unsaved changes" theme before switching away from them.
     function apply(id) {
         const theme = all.find(t => t.id === id)
@@ -101,10 +145,11 @@ Scope {
 
     function autosaveId() { return installed.find(t => t.name === autosaveName)?.id ?? "" }
 
-    function saveSnapshot(name, id, done) {
-        const req = { name, values: config.themeSnapshot() }
+    function saveSnapshot(name, id, done, values, baseTheme) {
+        const base = baseTheme ?? active
+        const req = { name, values: values ?? config.themeSnapshot() }
         if (id) req.id = id
-        if (!active.builtin) req.base = active.id
+        if (!base.builtin) req.base = base.id
         run(["save", JSON.stringify(req)], res => { root.reload(); done(res.id) })
     }
 

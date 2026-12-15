@@ -8,9 +8,23 @@ SettingsPage {
     required property var themes     // ThemeStore
     readonly property var active: themes.active
 
+    // A preview only lasts while the page is on screen.
+    onVisibleChanged: if (!visible) themes.cancelPreview()
+    Component.onDestruction: themes.cancelPreview()
+
     SectionTitle { text: "Current theme"; Layout.topMargin: 4 }
     Card {
         SettingRow {
+            visible: page.themes.previewing
+            highlighted: true
+            label: `Previewing ${page.active.name}`
+            hint: `Shown on the Dock until you apply it. Cancel, leaving this page or closing Settings `
+                + `goes back to ${page.themes.committed?.theme.name ?? ""}.`
+            MacButton { text: "Cancel"; onClicked: page.themes.cancelPreview() }
+            MacButton { text: "Apply"; primary: true; onClicked: page.themes.commitPreview() }
+        }
+        SettingRow {
+            visible: !page.themes.previewing
             label: page.active.name + (page.themes.modified ? " — modified" : "")
             hint: page.themes.modified
                 ? "Your settings differ from this theme. Save them, or revert to the theme."
@@ -29,6 +43,7 @@ SettingsPage {
             }
         }
         SettingRow {
+            visible: !page.themes.previewing
             label: "Save as new theme"
             hint: "Keeps the current look under a new name; the theme it came from stays as it was"
             MacField {
@@ -56,23 +71,33 @@ SettingsPage {
             SettingRow {
                 id: row
                 required property var modelData
-                readonly property bool current: modelData.id === page.active.id
+                readonly property string inUseId: page.themes.committed?.theme.id ?? page.active.id
+                readonly property bool inUse: modelData.id === inUseId
+                readonly property bool previewed: page.themes.previewId === modelData.id
                 label: modelData.name
                 hint: [modelData.author && `by ${modelData.author}`, modelData.description,
                        Object.keys(modelData.components ?? {}).length ? "custom layout" : ""]
                       .filter(Boolean).join(" · ")
+                clickable: !page.themes.busy
+                highlighted: previewed
+                onClicked: page.themes.preview(modelData.id)
 
                 Text {
-                    visible: row.current
+                    visible: row.inUse
                     text: "✓ In use"
                     color: Theme.accent
                     font.pixelSize: Theme.smallFontSize
                 }
                 MacButton {
-                    visible: !row.current || page.themes.modified
-                    text: row.current ? "Reapply" : "Apply"
-                    enabled: !page.themes.busy
-                    onClicked: row.current ? page.themes.revert() : page.themes.apply(row.modelData.id)
+                    visible: row.previewed
+                    text: "Apply"
+                    primary: true
+                    onClicked: page.themes.commitPreview()
+                }
+                MacButton {
+                    visible: row.inUse && !page.themes.previewing && page.themes.modified
+                    text: "Reapply"
+                    onClicked: page.themes.revert()
                 }
                 MacIconButton {
                     visible: !row.modelData.builtin
@@ -83,7 +108,10 @@ SettingsPage {
                 MacIconButton {
                     visible: !row.modelData.builtin && !row.modelData.bundled
                     glyph: "✕"
-                    onClicked: page.themes.remove(row.modelData.id)
+                    onClicked: {
+                        page.themes.cancelPreview()
+                        page.themes.remove(row.modelData.id)
+                    }
                 }
             }
         }
@@ -91,8 +119,8 @@ SettingsPage {
     Text {
         Layout.fillWidth: true
         Layout.leftMargin: 4
-        text: "Default always restores the standard look. When you switch themes with unsaved changes, "
-            + `they're kept as "${page.themes.autosaveName}".`
+        text: "Click a theme to preview it on the Dock; Apply keeps it. Default always restores the standard look. "
+            + `Applying a theme over unsaved changes keeps them as "${page.themes.autosaveName}".`
         color: Theme.secondary
         font.pixelSize: Theme.smallFontSize
         wrapMode: Text.WordWrap

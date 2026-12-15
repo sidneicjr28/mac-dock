@@ -50,13 +50,17 @@ ShellRoot {
         function open() { active = true; item.open() }
         SettingsWindow {
             config: appConfig.values; model: dockModel; catalog: appCatalog; themes: themeStore
-            onRestoreDefaults: appConfig.restoreDefaults()
+            onRestoreDefaults: {
+                themeStore.discardPreview()
+                appConfig.restoreDefaults()
+            }
         }
     }
     // Unload once closed. Deferred: open() toggles visible off and on synchronously.
     Connections {
         target: settings.item
         function onVisibleChanged() {
+            if (!settings.item.visible) themeStore.cancelPreview()
             Qt.callLater(() => { if (settings.item && !settings.item.visible) settings.active = false })
         }
     }
@@ -70,6 +74,9 @@ ShellRoot {
         function reloadTheme(): void { themeStore.reloadAndApply() }
         function applyTheme(id: string): void { themeStore.apply(id) }
         function saveThemeAs(name: string): void { themeStore.saveAs(name) }
+        function previewTheme(id: string): void { themeStore.preview(id) }
+        function commitPreview(): void { themeStore.commitPreview() }
+        function cancelPreview(): void { themeStore.cancelPreview() }
         function themes(): string {
             return themeStore.all.map(t => `${t.id === themeStore.active.id ? "*" : " "} ${t.id}\t${t.name}`).join("\n")
                 + (themeStore.modified ? "\n(active theme modified)" : "")
