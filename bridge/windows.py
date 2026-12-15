@@ -117,7 +117,10 @@ class WindowBridge:
     def run(self):
         selector = selectors.DefaultSelector()
         selector.register(self.display.get_fd(), selectors.EVENT_READ, "wayland")
-        selector.register(sys.stdin, selectors.EVENT_READ, "stdin")
+        stdin = sys.stdin.fileno()
+        selector.register(stdin, selectors.EVENT_READ, "stdin")
+        # Raw reads: a buffered readline() would swallow queued commands the selector then never reports.
+        pending = b""
         self.publish()
         while True:
             self.display.dispatch(block=False)
@@ -128,11 +131,13 @@ class WindowBridge:
                 if key.data == "wayland":
                     self.display.dispatch(block=True)
                     continue
-                line = sys.stdin.readline()
-                if not line:
+                chunk = os.read(stdin, 4096)
+                if not chunk:
                     exit_now()
-                if line.strip():
-                    self.handle_command(line.strip())
+                *lines, pending = (pending + chunk).split(b"\n")
+                for line in lines:
+                    if line.strip():
+                        self.handle_command(line.decode(errors="replace").strip())
 
 
 def exit_now(*_):
