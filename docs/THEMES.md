@@ -10,6 +10,8 @@ standard look. Switching away from unsaved changes keeps them as the *Unsaved ch
 
 ## Included themes
 
+![The ten included themes](themes.png)
+
 These ship in [`themes/`](../themes). They are read-only: changes to one are saved as a new theme
 (which keeps its components), and they can't be deleted.
 
