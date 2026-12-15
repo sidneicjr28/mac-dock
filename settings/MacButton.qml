@@ -8,6 +8,7 @@ Button {
     leftPadding: 14
     rightPadding: 14
     font.pixelSize: Theme.fontSize
+    opacity: enabled ? 1 : 0.45
 
     contentItem: Text {
         text: button.text
