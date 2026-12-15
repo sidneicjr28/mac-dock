@@ -13,6 +13,7 @@ PanelWindow {
     required property var model      // DockModel
     required property var catalog    // AppCatalog
     required property var tracker    // WindowTracker
+    required property var themes     // ThemeStore
     signal openSettings()
 
     readonly property var items: model.items
@@ -238,31 +239,15 @@ PanelWindow {
             + `${Math.round(Math.max(0, dock.lift))} ${dock.cornerRadius} ${dock.config.autoHide ? "top" : "bottom"}`
     }
 
-    Rectangle {
+    ThemedLoader {
         id: bar
         x: dock.barRect.x
         y: dock.barRect.y
         width: dock.barRect.width
         height: dock.barRect.height
-        radius: dock.cornerRadius
-        color: {
-            const c = Qt.color(dock.config.bgColor)
-            return Qt.rgba(c.r, c.g, c.b, dock.config.bgOpacity)
-        }
-
-        LiquidGlass {
-            anchors.fill: parent
-            visible: dock.config.glassStyle === "liquid"
-            radius: dock.cornerRadius
-            strength: dock.config.rimOpacity
-        }
-
-        GlassRim {
-            anchors.fill: parent
-            visible: dock.config.glassStyle !== "liquid"
-            radius: dock.cornerRadius
-            strength: dock.config.rimOpacity
-        }
+        builtin: Qt.resolvedUrl("BarBackground.qml")
+        custom: dock.themes.barSource
+        props: ({ dock })
     }
 
     Repeater {
@@ -346,6 +331,7 @@ PanelWindow {
         anchor.window: dock
         tracker: dock.tracker
         config: dock.config
+        customContent: dock.themes.previewsSource
         edge: dock.edge
         maxWidth: dock.screen.width - 2 * dock.config.edgePadding - (dock.vertical ? dock.thickness : 0)
         maxHeight: dock.screen.height - 2 * dock.config.edgePadding - (dock.vertical ? 0 : dock.thickness)

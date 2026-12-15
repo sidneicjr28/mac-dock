@@ -35,6 +35,25 @@ var values = {
     previewBgOpacity: 0.92,
     previewTextColor: "#f2f2f2",
     previewShowHeader: true,
-    previewShowTitles: true
+    previewShowTitles: true,
+    theme: "default"      // id of the active theme, see ThemeStore
+}
+
+// The settings a theme sets; everything else (pinned apps, placement, behavior) stays the user's.
+var themeKeys = [
+    "iconSize", "magnification", "padding", "spacing", "cornerRadius",
+    "bgColor", "bgOpacity", "blur", "blurStrength", "rimOpacity", "glassStyle", "dotColor",
+    "previewLayout", "previewCardWidth", "previewCardHeight", "previewColumns", "previewRadius",
+    "previewBgColor", "previewBgOpacity", "previewTextColor", "previewShowHeader", "previewShowTitles"
+]
+
+// A theme's settings: the defaults overlaid with the known, same-typed keys of `src`.
+function themeValues(src) {
+    var out = {}
+    for (var i = 0; i < themeKeys.length; i++) {
+        var k = themeKeys[i]
+        out[k] = src && src[k] !== undefined && typeof src[k] === typeof values[k] ? src[k] : values[k]
+    }
+    return out
 }
 

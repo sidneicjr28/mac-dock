@@ -19,6 +19,7 @@ A macOS-style glass dock for **KDE Plasma 6 (Wayland)**, built with [Quickshell]
 
 - Gaussian icon magnification on hover, launch bounce, running-app dots
 - Window previews: hover an open app to see a snapshot of each of its windows; click one to focus it, × to close it
+- Themes: save, switch and share looks (sizes, colors, glass, preview layout); themes can replace the bar and the preview panel with their own QML. See [docs/THEMES.md](docs/THEMES.md)
 - Bottom, left, right or top of the screen; optional auto-hide
 - On every monitor or just one
 - Drag to reorder pinned apps; drag away from the dock and release to unpin
@@ -121,12 +122,14 @@ Settings are stored in `~/.config/mac-dock/config.json` (created on first run).
 | `services/SupervisedProcess.qml` | Helper processes that restart on exit |
 | `services/GlassProcess.qml` | Launches the blur window under its own window class |
 | `services/KwinGlassSync.qml` | Mirrors radius/blur strength into kwinrc |
-| `dock/` | Dock view: layout, input, icons, glass (`LiquidGlass.qml`, `GlassRim.qml`), tooltip, menu, window previews; `Magnify.js` holds the pure layout math |
+| `services/ThemeStore.qml` | Installed themes, the active one, and save/apply/revert |
+| `dock/` | Dock view: layout, input, icons, bar (`BarBackground.qml`, `LiquidGlass.qml`, `GlassRim.qml`), tooltip, menu, window previews (`WindowPreviews.qml` + `PreviewContent.qml`); `ThemedLoader.qml` swaps in theme components; `Magnify.js` holds the pure layout math |
 | `dock/shaders/` | Shader sources and their committed `.qsb` builds; run `build.sh` (needs `qt6-shadertools`) after editing a shader |
 | `settings/` | Settings window, one file per page plus reusable config-bound controls |
 | `install.sh` | Installer / updater / uninstaller |
 | `glass/shell.qml` | The bar-sized blur window (separate process) |
 | `bridge/shortcuts.py` | Registers Super+1…9 with KDE's KGlobalAccel (releasing Plasma's task-manager bindings) and reports presses |
+| `bridge/themes.py` | Theme files: list, import, save, delete, export |
 | `bridge/windows.py` | KWin `org_kde_plasma_window_management` → JSON bridge (KWin lacks wlr-foreign-toplevel); window snapshots via KWin's `ScreenShot2` D-Bus service |
 
 `bridge/protocols/plasma-window-management.xml` is from KDE's

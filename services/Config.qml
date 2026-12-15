@@ -14,6 +14,22 @@ Scope {
         file.setText(JSON.stringify(next, null, 4))
     }
 
+    // The current values of the keys a theme sets.
+    function themeSnapshot() {
+        const out = {}
+        for (const k of Defaults.themeKeys) out[k] = adapter[k]
+        return out
+    }
+
+    // Replaces every theme key (missing ones fall back to defaults) in one file update.
+    function applyTheme(id, values) {
+        const next = {}
+        for (const k in Defaults.values) next[k] = adapter[k]
+        next.pinned = Array.from(adapter.pinned)
+        Object.assign(next, Defaults.themeValues(values), { theme: id })
+        file.setText(JSON.stringify(next, null, 4))
+    }
+
     FileView {
         id: file
         // Outside the dock's folder, which is read-only when installed as a system package.
@@ -62,6 +78,7 @@ Scope {
             property string previewTextColor: Defaults.values.previewTextColor
             property bool previewShowHeader: Defaults.values.previewShowHeader
             property bool previewShowTitles: Defaults.values.previewShowTitles
+            property string theme: Defaults.values.theme
         }
     }
 }

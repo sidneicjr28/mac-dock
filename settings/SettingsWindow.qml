@@ -9,12 +9,14 @@ FloatingWindow {
     required property var config     // Config.values
     required property var model      // DockModel
     required property var catalog    // AppCatalog
+    required property var themes     // ThemeStore
     signal restoreDefaults()
 
     property int current: 0
     readonly property var pages: [
         { title: "Dock", glyph: "▬", badge: "#0a84ff" },
         { title: "Appearance", glyph: "◐", badge: "#8e5cf7" },
+        { title: "Themes", glyph: "✦", badge: "#ff375f" },
         { title: "Apps", glyph: "▦", badge: "#ff9f0a" },
         { title: "About", glyph: "i", badge: "#8e8e93" }
     ]
@@ -108,8 +110,9 @@ FloatingWindow {
 
                 DockPage { anchors.fill: parent; visible: win.current === 0; config: win.config }
                 AppearancePage { anchors.fill: parent; visible: win.current === 1; config: win.config }
-                AppsPage { anchors.fill: parent; visible: win.current === 2; config: win.config; model: win.model; catalog: win.catalog }
-                AboutPage { anchors.fill: parent; visible: win.current === 3 }
+                ThemesPage { anchors.fill: parent; visible: win.current === 2; themes: win.themes }
+                AppsPage { anchors.fill: parent; visible: win.current === 3; config: win.config; model: win.model; catalog: win.catalog }
+                AboutPage { anchors.fill: parent; visible: win.current === 4 }
             }
         }
     }

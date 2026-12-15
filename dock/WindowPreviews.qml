@@ -2,13 +2,14 @@ import Quickshell
 import QtQuick
 
 // Popup for one app's window previews. Only the shell: placement, hover and actions. What's
-// inside is PreviewContent.qml, which gets this object as `previews` and sizes the popup by its
-// implicit size.
+// inside comes from the theme's "previews" component, or PreviewContent.qml, which gets this
+// object as `previews` (contract in docs/THEMES.md) and sizes the popup by its implicit size.
 // No grab: the dock opens and closes it on hover, see Dock.qml.
 PopupWindow {
     id: panel
     required property var tracker
     required property var config          // Config.values
+    property url customContent: ""
     property string appName: ""
     property url appIcon: ""
     property var windows: []
@@ -55,10 +56,12 @@ PopupWindow {
         anchors.fill: parent
         HoverHandler { id: hover }
 
-        Loader {
+        ThemedLoader {
             id: content
             anchors.fill: parent
-            Component.onCompleted: setSource(Qt.resolvedUrl("PreviewContent.qml"), { previews: panel })
+            builtin: Qt.resolvedUrl("PreviewContent.qml")
+            custom: panel.customContent
+            props: ({ previews: panel })
         }
     }
 }
