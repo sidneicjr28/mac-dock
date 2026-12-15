@@ -126,7 +126,7 @@ Settings are stored in `~/.config/mac-dock/config.json` (created on first run).
 | `install.sh` | Installer / updater / uninstaller |
 | `glass/shell.qml` | The bar-sized blur window (separate process) |
 | `bridge/shortcuts.py` | Registers Super+1…9 with KDE's KGlobalAccel (releasing Plasma's task-manager bindings) and reports presses |
-| `bridge/windows.py` | KWin `org_kde_plasma_window_management` → JSON bridge (KWin lacks wlr-foreign-toplevel) |
+| `bridge/windows.py` | KWin `org_kde_plasma_window_management` → JSON bridge (KWin lacks wlr-foreign-toplevel); window snapshots via KWin's `ScreenShot2` D-Bus service |
 
 `bridge/protocols/plasma-window-management.xml` is from KDE's
 [plasma-wayland-protocols](https://invent.kde.org/libraries/plasma-wayland-protocols) (LGPL-2.1-or-later);
