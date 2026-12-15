@@ -42,6 +42,7 @@ Scope {
             property bool blur: Defaults.values.blur
             property int blurStrength: Defaults.values.blurStrength
             property real rimOpacity: Defaults.values.rimOpacity
+            property string glassStyle: Defaults.values.glassStyle
             property bool showRunning: Defaults.values.showRunning
             property bool showDots: Defaults.values.showDots
             property bool showFrequent: Defaults.values.showFrequent

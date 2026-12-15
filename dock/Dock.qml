@@ -192,8 +192,16 @@ PanelWindow {
             return Qt.rgba(c.r, c.g, c.b, dock.config.bgOpacity)
         }
 
+        LiquidGlass {
+            anchors.fill: parent
+            visible: dock.config.glassStyle === "liquid"
+            radius: dock.cornerRadius
+            strength: dock.config.rimOpacity
+        }
+
         GlassRim {
             anchors.fill: parent
+            visible: dock.config.glassStyle !== "liquid"
             radius: dock.cornerRadius
             strength: dock.config.rimOpacity
         }

@@ -16,6 +16,7 @@ var values = {
     blur: true,
     blurStrength: 4,
     rimOpacity: 1,
+    glassStyle: "liquid", // liquid | classic
     showRunning: true,
     showDots: true,
     showFrequent: false,

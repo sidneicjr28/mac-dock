@@ -22,7 +22,8 @@ A macOS-style glass dock for **KDE Plasma 6 (Wayland)**, built with [Quickshell]
 - On every monitor or just one
 - Drag to reorder pinned apps; drag away from the dock and release to unpin
 - Separators to group pinned apps; unpinned running apps appear after a divider
-- Real background blur through KWin's Glass effect (or KDE's built-in Blur), with a glass highlight rim
+- Liquid glass look: a GPU shader adds light-catching edges, bevel and sheen over the background blur (or the classic highlight rim)
+- Real background blur through KWin's Glass effect (or KDE's built-in Blur)
 - Per-screen auto-scaling for lower-resolution monitors
 - Super+1…9 open (or focus/cycle) the first nine apps on the dock
 - Optional "frequent apps" section: the most opened unpinned apps, after a separator
@@ -119,7 +120,8 @@ Settings are stored in `~/.config/mac-dock/config.json` (created on first run).
 | `services/SupervisedProcess.qml` | Helper processes that restart on exit |
 | `services/GlassProcess.qml` | Launches the blur window under its own window class |
 | `services/KwinGlassSync.qml` | Mirrors radius/blur strength into kwinrc |
-| `dock/` | Dock view: layout, input, icons, rim, tooltip, menu; `Magnify.js` holds the pure layout math |
+| `dock/` | Dock view: layout, input, icons, glass (`LiquidGlass.qml`, `GlassRim.qml`), tooltip, menu; `Magnify.js` holds the pure layout math |
+| `dock/shaders/` | Shader sources and their committed `.qsb` builds; run `build.sh` (needs `qt6-shadertools`) after editing a shader |
 | `settings/` | Settings window, one file per page plus reusable config-bound controls |
 | `install.sh` | Installer / updater / uninstaller |
 | `glass/shell.qml` | The bar-sized blur window (separate process) |
