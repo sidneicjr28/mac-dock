@@ -181,7 +181,9 @@ PanelWindow {
                         lift + barHeight + extra + 6, 0, 0)
         previews.show(p.x, p.y)
     }
+    property real previewsClosedAt: 0
     function closePreviews() {
+        if (previews.visible && hovering) previewsClosedAt = Date.now()
         previewOpen.stop()
         previewClose.stop()
         previews.visible = false
@@ -192,11 +194,15 @@ PanelWindow {
         if (!config.showPreviews) return
         if (hoveredRunning()) {
             previewClose.stop()
-            if (previews.visible) openPreviews(hoveredIndex)
+            // Just closed by sliding along the dock: no second wait for the next app.
+            if (previews.visible || Date.now() - previewsClosedAt < 600) openPreviews(hoveredIndex)
             else previewOpen.restart()
         } else {
             previewOpen.stop()
-            if (previews.visible) previewClose.restart()
+            // Still on the dock, so not heading for the panel: close now. Off the dock, wait
+            // briefly so the pointer can reach it.
+            if (hovering) closePreviews()
+            else if (previews.visible) previewClose.restart()
         }
     }
     onDraggingChanged: if (dragging) closePreviews()
@@ -346,7 +352,7 @@ PanelWindow {
             if (hovered) previewClose.stop()
             else previewClose.restart()
         }
-        onPicked: dock.closePreviews()
+        onPicked: { dock.closePreviews(); dock.previewsClosedAt = 0 }
         // Its last window closed.
         onWindowsChanged: if (visible && !windows.length) dock.closePreviews()
     }
