@@ -45,6 +45,7 @@ Scope {
             property string glassStyle: Defaults.values.glassStyle
             property bool showRunning: Defaults.values.showRunning
             property bool showDots: Defaults.values.showDots
+            property bool showPreviews: Defaults.values.showPreviews
             property bool showFrequent: Defaults.values.showFrequent
             property int frequentCount: Defaults.values.frequentCount
             property string position: Defaults.values.position

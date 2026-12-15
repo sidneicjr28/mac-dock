@@ -19,6 +19,7 @@ var values = {
     glassStyle: "liquid", // liquid | classic
     showRunning: true,
     showDots: true,
+    showPreviews: true,
     showFrequent: false,
     frequentCount: 3,
     position: "bottom",   // bottom | left | right | top

@@ -43,6 +43,7 @@ SettingsPage {
     Card {
         SwitchSetting { config: page.config; key: "autoHide"; label: "Automatically hide and show the Dock"; hint: "Point at the screen edge to show it" }
         SwitchSetting { config: page.config; key: "showDots"; label: "Show indicators for open apps" }
+        SwitchSetting { config: page.config; key: "showPreviews"; label: "Show window previews on hover" }
         SwitchSetting { config: page.config; key: "showRunning"; label: "Show open apps that aren't pinned" }
         SwitchSetting { config: page.config; key: "showFrequent"; label: "Show frequent apps"; hint: "Most opened unpinned apps, after a separator" }
         SliderSetting { config: page.config; key: "frequentCount"; label: "Number of frequent apps"; from: 1; to: 10; stepSize: 1; enabled: page.config.showFrequent }

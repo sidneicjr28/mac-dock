@@ -89,7 +89,7 @@ PanelWindow {
     mask: Region { item: hitZone }
 
     // ---- auto-hide: slide off the edge, come back when the pointer touches it ----
-    readonly property bool keepShown: !config.autoHide || hovering || dragging || menu.visible
+    readonly property bool keepShown: !config.autoHide || hovering || dragging || menu.visible || previews.visible
     property bool revealed: true
     onKeepShownChanged: {
         if (keepShown) { hideDelay.stop(); revealed = true }
@@ -148,6 +148,7 @@ PanelWindow {
     }
 
     function showMenu(index) {
+        closePreviews()
         const actions = []
         const it = index >= 0 ? items[index] : null
         if (it) actions.push(it.pinned
@@ -161,6 +162,57 @@ PanelWindow {
         const at = slot ? alongOf(slot.x + slot.width / 2, slot.y + slot.height / 2) : pointerAlong
         const p = place(at, lift + barHeight + 8, 0, 0)
         menu.show(actions, p.x, p.y, edge)
+    }
+
+    // ---- window previews: open after a short hover, survive the trip from the icon to the panel ----
+    readonly property int hoveredIndex: hovering && !dragging && !menu.visible ? iconAt(pointerAlong) : -1
+    function hoveredRunning() {
+        return hoveredIndex >= 0 && (slots.itemAt(hoveredIndex)?.running ?? false)
+    }
+    property string previewId: ""
+
+    function openPreviews(index) {
+        const slot = slots.itemAt(index)
+        previewId = items[index].id
+        previews.appName = slot.label
+        previews.appIcon = catalog.iconFor(previewId)
+        // Anchored past the fully magnified icons, so it stays put when magnification eases off.
+        const p = place(alongOf(slot.x + slot.width / 2, slot.y + slot.height / 2),
+                        lift + barHeight + extra + 6, 0, 0)
+        previews.show(p.x, p.y)
+    }
+    function closePreviews() {
+        previewOpen.stop()
+        previewClose.stop()
+        previews.visible = false
+        previewId = ""
+    }
+
+    onHoveredIndexChanged: {
+        if (!config.showPreviews) return
+        if (hoveredRunning()) {
+            previewClose.stop()
+            if (previews.visible) openPreviews(hoveredIndex)
+            else previewOpen.restart()
+        } else {
+            previewOpen.stop()
+            if (previews.visible) previewClose.restart()
+        }
+    }
+    onDraggingChanged: if (dragging) closePreviews()
+    Connections {
+        target: dock.config
+        function onShowPreviewsChanged() { if (!dock.config.showPreviews) dock.closePreviews() }
+    }
+    Timer {
+        id: previewOpen
+        interval: 400
+        onTriggered: if (dock.hoveredRunning()) dock.openPreviews(dock.hoveredIndex)
+    }
+    Timer {
+        id: previewClose
+        interval: 300
+        onTriggered: if (!previews.hovered && !dock.hoveredRunning()) dock.closePreviews()
     }
 
     Item {
@@ -238,6 +290,7 @@ PanelWindow {
         property point pressPos
 
         onPressed: e => {
+            dock.closePreviews()
             pressIndex = dock.iconAt(dock.alongOf(e.x, e.y))
             pressPos = Qt.point(e.x, e.y)
         }
@@ -273,14 +326,28 @@ PanelWindow {
     }
 
     DockTooltip {
-        readonly property int index: dock.hovering && !dock.dragging && !menu.visible
-            ? dock.iconAt(dock.pointerAlong) : -1
-        target: index >= 0 ? slots.itemAt(index) : null
+        target: dock.hoveredIndex >= 0 && !previews.visible ? slots.itemAt(dock.hoveredIndex) : null
         edge: dock.edge
     }
 
     DockMenu {
         id: menu
         anchor.window: dock
+    }
+
+    WindowPreviews {
+        id: previews
+        anchor.window: dock
+        tracker: dock.tracker
+        edge: dock.edge
+        maxLength: dock.length - 2 * dock.config.edgePadding
+        windows: dock.previewId ? dock.tracker.windowsOf(dock.previewId) : []
+        onHoveredChanged: {
+            if (hovered) previewClose.stop()
+            else previewClose.restart()
+        }
+        onPicked: dock.closePreviews()
+        // Its last window closed.
+        onWindowsChanged: if (visible && !windows.length) dock.closePreviews()
     }
 }

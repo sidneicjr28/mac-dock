@@ -18,6 +18,7 @@ A macOS-style glass dock for **KDE Plasma 6 (Wayland)**, built with [Quickshell]
 <p align="center"><img src="docs/settings.png" alt="Dock Settings window" width="620"></p>
 
 - Gaussian icon magnification on hover, launch bounce, running-app dots
+- Window previews: hover an open app to see a snapshot of each of its windows; click one to focus it, × to close it
 - Bottom, left, right or top of the screen; optional auto-hide
 - On every monitor or just one
 - Drag to reorder pinned apps; drag away from the dock and release to unpin
@@ -120,7 +121,7 @@ Settings are stored in `~/.config/mac-dock/config.json` (created on first run).
 | `services/SupervisedProcess.qml` | Helper processes that restart on exit |
 | `services/GlassProcess.qml` | Launches the blur window under its own window class |
 | `services/KwinGlassSync.qml` | Mirrors radius/blur strength into kwinrc |
-| `dock/` | Dock view: layout, input, icons, glass (`LiquidGlass.qml`, `GlassRim.qml`), tooltip, menu; `Magnify.js` holds the pure layout math |
+| `dock/` | Dock view: layout, input, icons, glass (`LiquidGlass.qml`, `GlassRim.qml`), tooltip, menu, window previews; `Magnify.js` holds the pure layout math |
 | `dock/shaders/` | Shader sources and their committed `.qsb` builds; run `build.sh` (needs `qt6-shadertools`) after editing a shader |
 | `settings/` | Settings window, one file per page plus reusable config-bound controls |
 | `install.sh` | Installer / updater / uninstaller |
