@@ -4,7 +4,7 @@ import QtQuick.Layouts
 
 ColumnLayout {
     id: page
-    readonly property string version: "0.4.0"
+    readonly property string version: "0.4.1"
     readonly property string author: "sidneicjr28"
     readonly property string profileUrl: "https://github.com/sidneicjr28"
     spacing: 6

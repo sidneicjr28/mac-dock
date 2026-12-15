@@ -1,6 +1,6 @@
 pkgname=mac-dock-git
 _pkgname=mac-dock
-pkgver=0.4.0.r0.g0000000
+pkgver=0.4.1.r0.g0000000
 pkgrel=1
 pkgdesc="macOS-style glass dock for KDE Plasma 6 (Wayland), built with Quickshell"
 arch=('any')
