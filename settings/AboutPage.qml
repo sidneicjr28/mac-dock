@@ -4,6 +4,7 @@ import QtQuick.Layouts
 
 ColumnLayout {
     id: page
+    readonly property string version: "0.4.0"
     readonly property string author: "sidneicjr28"
     readonly property string profileUrl: "https://github.com/sidneicjr28"
     spacing: 6
@@ -26,6 +27,12 @@ ColumnLayout {
         color: Theme.text
         font.pixelSize: 22
         font.weight: Font.Bold
+    }
+    Text {
+        Layout.alignment: Qt.AlignHCenter
+        text: `Version ${page.version}`
+        color: Theme.secondary
+        font.pixelSize: Theme.fontSize
     }
     Text {
         Layout.alignment: Qt.AlignHCenter
