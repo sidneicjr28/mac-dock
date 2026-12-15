@@ -4,11 +4,15 @@ import QtQuick
 
 // Open windows, via bridge/windows.py (KWin has no wlr-foreign-toplevel; this uses
 // org_kde_plasma_window_management). Window objects: { uuid, appId, title, pid, active, minimized }.
+// Also fetches window snapshots for the hover previews.
 Scope {
     id: root
     required property var catalog
 
     property var windows: []
+    // uuid -> image URL of its latest snapshot ("" when it couldn't be captured).
+    property var thumbs: ({})
+    property int thumbSerial: 0
 
     // The dock's own settings window, which Quickshell gives the generic app_id "org.quickshell".
     function keyOf(w) {
@@ -29,6 +33,20 @@ Scope {
     function activate(w) { bridge.write(`activate ${w.uuid}\n`) }
     function minimize(w) { bridge.write(`minimize ${w.uuid}\n`) }
     function close(w) { bridge.write(`close ${w.uuid}\n`) }
+    function requestThumbs(list) { for (const w of list) bridge.write(`thumb ${w.uuid}\n`) }
+
+    function receive(msg) {
+        if (Array.isArray(msg)) {
+            root.windows = msg
+            const alive = new Set(msg.map(w => w.uuid))
+            if (Object.keys(root.thumbs).some(u => !alive.has(u)))
+                root.thumbs = Object.fromEntries(Object.entries(root.thumbs).filter(([u]) => alive.has(u)))
+        } else if (msg.thumb) {
+            // A query string per capture, so Image reloads a file rewritten under the same name.
+            const url = msg.ok ? `file://${msg.path}?v=${++root.thumbSerial}` : ""
+            root.thumbs = Object.assign({}, root.thumbs, { [msg.thumb]: url })
+        }
+    }
 
     // macOS-like click: raise the app, cycle through its windows, or minimize its only window.
     function focusOrCycle(appWindows) {
@@ -46,7 +64,7 @@ Scope {
         stdinEnabled: true
         stdout: SplitParser {
             onRead: line => {
-                try { root.windows = JSON.parse(line) }
+                try { root.receive(JSON.parse(line)) }
                 catch (e) { console.warn("windows.py sent invalid JSON:", line, e) }
             }
         }

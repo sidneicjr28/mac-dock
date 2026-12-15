@@ -115,7 +115,7 @@ Settings are stored in `~/.config/mac-dock/config.json` (created on first run).
 | `shell.qml` | Composition root: creates services once and injects them into views |
 | `services/Config.qml` | Persistent settings (`config.json`) and defaults |
 | `services/AppCatalog.qml` | App id → desktop entry / icon resolution |
-| `services/WindowTracker.qml` | Open windows and focus/cycle/minimize actions |
+| `services/WindowTracker.qml` | Open windows, focus/cycle/minimize actions and preview snapshots |
 | `services/DockModel.qml` | Dock items (pinned groups + running apps) and all pin edits |
 | `services/SupervisedProcess.qml` | Helper processes that restart on exit |
 | `services/GlassProcess.qml` | Launches the blur window under its own window class |
