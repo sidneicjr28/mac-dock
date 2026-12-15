@@ -26,9 +26,10 @@ Item {
     ColumnLayout {
         id: texts
         anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
-        width: row.labelWidth
+        // Sliders get a fixed label column; otherwise the text takes whatever the controls leave.
+        width: row.stretch ? row.labelWidth : Math.max(120, row.width - 40 - trailing.implicitWidth)
         spacing: 1
-        Text { id: caption; color: Theme.text; font.pixelSize: Theme.fontSize; Layout.fillWidth: true; elide: Text.ElideRight }
+        Text { id: caption; color: Theme.text; font.pixelSize: Theme.fontSize; Layout.fillWidth: true; wrapMode: Text.WordWrap }
         Text {
             visible: !!row.hint
             text: row.hint
