@@ -345,8 +345,10 @@ PanelWindow {
         id: previews
         anchor.window: dock
         tracker: dock.tracker
+        config: dock.config
         edge: dock.edge
-        maxLength: dock.length - 2 * dock.config.edgePadding
+        maxWidth: dock.screen.width - 2 * dock.config.edgePadding - (dock.vertical ? dock.thickness : 0)
+        maxHeight: dock.screen.height - 2 * dock.config.edgePadding - (dock.vertical ? 0 : dock.thickness)
         windows: dock.previewId ? dock.tracker.windowsOf(dock.previewId) : []
         onHoveredChanged: {
             if (hovered) previewClose.stop()

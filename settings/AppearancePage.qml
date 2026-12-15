@@ -19,6 +19,45 @@ SettingsPage {
     Card {
         ColorSetting { config: page.config; key: "bgColor"; label: "Color" }
         SliderSetting { config: page.config; key: "bgOpacity"; label: "Opacity"; from: 0; to: 1; stepSize: 0.05; decimals: 2 }
+        ColorSetting {
+            config: page.config; key: "dotColor"; label: "Open app indicator"
+            presets: ["#ffffff", "#0a84ff", "#30d158", "#ff9f0a", "#ff375f", "#bf5af2"]
+        }
+    }
+
+    SectionTitle { text: "Window previews" }
+    Card {
+        ChoiceSetting {
+            config: page.config; key: "previewLayout"; label: "Layout"
+            options: [
+                { text: "Along the Dock", value: "auto" },
+                { text: "Horizontal row", value: "row" },
+                { text: "Vertical column", value: "column" },
+                { text: "Grid", value: "grid" },
+                { text: "List", value: "list" }
+            ]
+        }
+        SliderSetting {
+            config: page.config; key: "previewColumns"; label: "Grid columns"; from: 2; to: 6; stepSize: 1
+            enabled: page.config.previewLayout === "grid"
+        }
+        SliderSetting { config: page.config; key: "previewCardWidth"; label: "Preview width"; from: 120; to: 400; stepSize: 10 }
+        SliderSetting {
+            config: page.config; key: "previewCardHeight"; label: "Preview height"; from: 90; to: 300; stepSize: 10
+            enabled: page.config.previewLayout !== "list"
+        }
+        SliderSetting { config: page.config; key: "previewRadius"; label: "Corner radius"; from: 0; to: 30; stepSize: 1 }
+        ColorSetting {
+            config: page.config; key: "previewBgColor"; label: "Background"
+            presets: ["#1f1f24", "#000000", "#f2f2f7", "#2c2c3e", "#0a3d62", "#4a1c40"]
+        }
+        SliderSetting { config: page.config; key: "previewBgOpacity"; label: "Background opacity"; from: 0.2; to: 1; stepSize: 0.05; decimals: 2 }
+        ColorSetting {
+            config: page.config; key: "previewTextColor"; label: "Text"
+            presets: ["#f2f2f2", "#ffffff", "#1d1d1f", "#98989d"]
+        }
+        SwitchSetting { config: page.config; key: "previewShowHeader"; label: "Show app name" }
+        SwitchSetting { config: page.config; key: "previewShowTitles"; label: "Show window titles" }
     }
 
     SectionTitle { text: "Blur source" }

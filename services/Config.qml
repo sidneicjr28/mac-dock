@@ -51,6 +51,17 @@ Scope {
             property string position: Defaults.values.position
             property bool autoHide: Defaults.values.autoHide
             property string screen: Defaults.values.screen
+            property string dotColor: Defaults.values.dotColor
+            property string previewLayout: Defaults.values.previewLayout
+            property int previewCardWidth: Defaults.values.previewCardWidth
+            property int previewCardHeight: Defaults.values.previewCardHeight
+            property int previewColumns: Defaults.values.previewColumns
+            property int previewRadius: Defaults.values.previewRadius
+            property string previewBgColor: Defaults.values.previewBgColor
+            property real previewBgOpacity: Defaults.values.previewBgOpacity
+            property string previewTextColor: Defaults.values.previewTextColor
+            property bool previewShowHeader: Defaults.values.previewShowHeader
+            property bool previewShowTitles: Defaults.values.previewShowTitles
         }
     }
 }

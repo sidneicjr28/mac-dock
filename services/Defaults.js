@@ -24,6 +24,17 @@ var values = {
     frequentCount: 3,
     position: "bottom",   // bottom | left | right | top
     autoHide: false,
-    screen: ""            // output name; empty = every screen
+    screen: "",           // output name; empty = every screen
+    dotColor: "#ffffff",
+    previewLayout: "auto",        // auto (along the dock) | row | column | grid | list
+    previewCardWidth: 220,
+    previewCardHeight: 170,
+    previewColumns: 3,            // grid only
+    previewRadius: 14,
+    previewBgColor: "#1f1f24",
+    previewBgOpacity: 0.92,
+    previewTextColor: "#f2f2f2",
+    previewShowHeader: true,
+    previewShowTitles: true
 }
 

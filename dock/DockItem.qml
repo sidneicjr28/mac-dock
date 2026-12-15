@@ -70,7 +70,8 @@ Item {
     Rectangle {
         visible: root.running && root.dockModel.config.showDots
         width: 5; height: 5; radius: 2.5
-        color: Qt.rgba(1, 1, 1, 0.9)
+        color: root.dockModel.config.dotColor
+        opacity: 0.9
         x: root.edge === "left" ? -width : root.edge === "right" ? parent.width : (parent.width - width) / 2
         y: root.edge === "top" ? -height : root.edge === "bottom" ? parent.height : (parent.height - height) / 2
     }
