@@ -8,6 +8,25 @@ Users manage themes in *Settings → Themes*: apply one, save changes over a the
 one, revert, import, export and delete. **Default** is built in and always restores the
 standard look. Switching away from unsaved changes keeps them as the *Unsaved changes* theme.
 
+## Included themes
+
+These ship in [`themes/`](../themes). They are read-only: changes to one are saved as a new theme
+(which keeps its components), and they can't be deleted.
+
+| Theme | Look | Custom QML |
+|---|---|---|
+| Graphite | Dark, solid, compact; list previews | |
+| Frost | Bright frosted liquid glass for light wallpapers | |
+| Neon Strip | Dark bar with a neon edge; film-strip previews | bar, previews |
+| Sunset | Orange-to-pink gradient bar; grid previews | bar |
+| Ocean | Deep blue liquid glass, cyan accents | |
+| Minimal Flat | No blur, glass or magnification | |
+| Retro Terminal | Phosphor-green CRT bar; previews as a terminal listing | bar, previews |
+| Big Pill | Large icons in a round pill; big preview cards | |
+| Paper | Matte off-white sheet | bar |
+| Aurora | Northern-lights gradient that drifts while hovered | bar |
+
+Contributions of new ones are welcome: add a folder under `themes/`.
 
 ## Layout on disk
 
@@ -20,7 +39,9 @@ Installed themes live in `~/.config/mac-dock/themes/`, one folder each:
 └── Previews.qml   (optional)
 ```
 
-A theme with no components can also be a single `<id>.json` file there.
+A theme with no components can also be a single `<id>.json` file there. An installed theme
+can't reuse the id of an included one. [`themes/neon-strip`](../themes/neon-strip) and
+[`themes/retro-terminal`](../themes/retro-terminal) are complete examples with both components.
 
 ## theme.json
 

@@ -1,0 +1,21 @@
+{
+    "name": "Retro Terminal",
+    "author": "Mac Dock",
+    "description": "Phosphor-green CRT bar; previews as a terminal listing",
+    "version": "1.0",
+    "values": {
+        "cornerRadius": 4,
+        "bgColor": "#000000",
+        "bgOpacity": 0.88,
+        "blur": false,
+        "dotColor": "#33ff66",
+        "magnification": 1.5,
+        "previewTextColor": "#33ff66",
+        "previewBgColor": "#000000",
+        "previewBgOpacity": 0.95
+    },
+    "components": {
+        "bar": "Bar.qml",
+        "previews": "Previews.qml"
+    }
+}

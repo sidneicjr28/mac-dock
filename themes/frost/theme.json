@@ -1,0 +1,19 @@
+{
+    "name": "Frost",
+    "author": "Mac Dock",
+    "description": "Bright frosted glass for light wallpapers",
+    "version": "1.0",
+    "values": {
+        "cornerRadius": 24,
+        "bgColor": "#ffffff",
+        "bgOpacity": 0.32,
+        "glassStyle": "liquid",
+        "rimOpacity": 1.5,
+        "blurStrength": 8,
+        "dotColor": "#1d1d1f",
+        "previewBgColor": "#f2f2f7",
+        "previewBgOpacity": 0.9,
+        "previewTextColor": "#1d1d1f",
+        "previewRadius": 18
+    }
+}

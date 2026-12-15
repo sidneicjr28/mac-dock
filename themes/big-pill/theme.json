@@ -1,0 +1,22 @@
+{
+    "name": "Big Pill",
+    "author": "Mac Dock",
+    "description": "Large icons in a fully rounded pill, big preview cards",
+    "version": "1.0",
+    "values": {
+        "iconSize": 60,
+        "magnification": 2.0,
+        "padding": 12,
+        "spacing": 10,
+        "cornerRadius": 40,
+        "bgColor": "#000000",
+        "bgOpacity": 0.25,
+        "glassStyle": "liquid",
+        "rimOpacity": 1.6,
+        "previewLayout": "grid",
+        "previewColumns": 2,
+        "previewCardWidth": 300,
+        "previewCardHeight": 220,
+        "previewRadius": 24
+    }
+}

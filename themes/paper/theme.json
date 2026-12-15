@@ -1,0 +1,20 @@
+{
+    "name": "Paper",
+    "author": "Mac Dock",
+    "description": "Matte off-white bar, like a sheet of paper",
+    "version": "1.0",
+    "values": {
+        "cornerRadius": 12,
+        "bgColor": "#f4efe6",
+        "bgOpacity": 0.95,
+        "blur": false,
+        "dotColor": "#c0392b",
+        "previewBgColor": "#fbf8f2",
+        "previewBgOpacity": 0.98,
+        "previewTextColor": "#3b3a36",
+        "previewRadius": 12
+    },
+    "components": {
+        "bar": "Bar.qml"
+    }
+}

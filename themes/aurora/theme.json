@@ -1,0 +1,18 @@
+{
+    "name": "Aurora",
+    "author": "Mac Dock",
+    "description": "Northern-lights gradient that drifts while you hover the dock",
+    "version": "1.0",
+    "values": {
+        "cornerRadius": 26,
+        "bgOpacity": 0.5,
+        "dotColor": "#3ddc84",
+        "previewLayout": "auto",
+        "previewBgColor": "#120c2b",
+        "previewBgOpacity": 0.92,
+        "previewTextColor": "#e6fff4"
+    },
+    "components": {
+        "bar": "Bar.qml"
+    }
+}

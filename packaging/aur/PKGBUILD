@@ -23,7 +23,7 @@ pkgver() {
 package() {
     cd "$_pkgname"
     install -d "$pkgdir/usr/share/$_pkgname"
-    cp -r --no-preserve=ownership shell.qml dock glass services settings bridge "$pkgdir/usr/share/$_pkgname/"
+    cp -r --no-preserve=ownership shell.qml dock glass services settings bridge themes "$pkgdir/usr/share/$_pkgname/"
     find "$pkgdir/usr/share/$_pkgname" -name __pycache__ -prune -exec rm -rf {} +
     install -Dm755 packaging/mac-dock -t "$pkgdir/usr/bin"
     install -Dm644 packaging/mac-dock.desktop -t "$pkgdir/usr/share/applications"

@@ -19,7 +19,7 @@ A macOS-style glass dock for **KDE Plasma 6 (Wayland)**, built with [Quickshell]
 
 - Gaussian icon magnification on hover, launch bounce, running-app dots
 - Window previews: hover an open app to see a snapshot of each of its windows; click one to focus it, × to close it
-- Themes: save, switch and share looks (sizes, colors, glass, preview layout); themes can replace the bar and the preview panel with their own QML. See [docs/THEMES.md](docs/THEMES.md)
+- Themes: save, switch and share looks (sizes, colors, glass, preview layout); 10 themes included; themes can replace the bar and the preview panel with their own QML. See [docs/THEMES.md](docs/THEMES.md)
 - Bottom, left, right or top of the screen; optional auto-hide
 - On every monitor or just one
 - Drag to reorder pinned apps; drag away from the dock and release to unpin
@@ -128,6 +128,7 @@ Settings are stored in `~/.config/mac-dock/config.json` (created on first run).
 | `settings/` | Settings window, one file per page plus reusable config-bound controls |
 | `install.sh` | Installer / updater / uninstaller |
 | `glass/shell.qml` | The bar-sized blur window (separate process) |
+| `themes/` | The 10 themes that come with the dock (read-only); several use custom QML components |
 | `bridge/shortcuts.py` | Registers Super+1…9 with KDE's KGlobalAccel (releasing Plasma's task-manager bindings) and reports presses |
 | `bridge/themes.py` | Theme files: list, import, save, delete, export |
 | `bridge/windows.py` | KWin `org_kde_plasma_window_management` → JSON bridge (KWin lacks wlr-foreign-toplevel); window snapshots via KWin's `ScreenShot2` D-Bus service |

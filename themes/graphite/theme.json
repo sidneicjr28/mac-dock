@@ -1,0 +1,21 @@
+{
+    "name": "Graphite",
+    "author": "Mac Dock",
+    "description": "Dark, solid and compact, with a list of window previews",
+    "version": "1.0",
+    "values": {
+        "iconSize": 44,
+        "cornerRadius": 14,
+        "bgColor": "#1c1c1e",
+        "bgOpacity": 0.78,
+        "glassStyle": "classic",
+        "rimOpacity": 0.6,
+        "dotColor": "#98989d",
+        "previewLayout": "list",
+        "previewCardWidth": 240,
+        "previewRadius": 10,
+        "previewBgColor": "#1c1c1e",
+        "previewBgOpacity": 0.97,
+        "previewTextColor": "#e5e5ea"
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "name": "Neon Strip",
+    "author": "Mac Dock",
+    "description": "Flat dark bar with a neon edge; window previews as a horizontal film strip",
+    "version": "1.0",
+    "values": {
+        "cornerRadius": 14,
+        "bgColor": "#0d0b1a",
+        "bgOpacity": 0.55,
+        "glassStyle": "classic",
+        "rimOpacity": 0,
+        "dotColor": "#2cb67d",
+        "previewBgColor": "#0d0b1a",
+        "previewTextColor": "#e8e4ff",
+        "previewLayout": "row"
+    },
+    "components": {
+        "bar": "Bar.qml",
+        "previews": "Previews.qml"
+    }
+}

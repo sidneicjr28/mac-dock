@@ -1,0 +1,22 @@
+{
+    "name": "Sunset",
+    "author": "Mac Dock",
+    "description": "Warm orange-to-pink gradient bar, previews in a grid",
+    "version": "1.0",
+    "values": {
+        "cornerRadius": 20,
+        "bgOpacity": 0.6,
+        "dotColor": "#ffd166",
+        "previewLayout": "grid",
+        "previewColumns": 3,
+        "previewCardWidth": 200,
+        "previewCardHeight": 150,
+        "previewBgColor": "#2b1424",
+        "previewBgOpacity": 0.94,
+        "previewTextColor": "#ffe8d6",
+        "previewRadius": 16
+    },
+    "components": {
+        "bar": "Bar.qml"
+    }
+}

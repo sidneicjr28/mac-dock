@@ -1,0 +1,25 @@
+{
+    "name": "Minimal Flat",
+    "author": "Mac Dock",
+    "description": "No blur, no glass, no magnification: just a flat bar",
+    "version": "1.0",
+    "values": {
+        "iconSize": 40,
+        "magnification": 1,
+        "padding": 6,
+        "spacing": 8,
+        "cornerRadius": 6,
+        "bgColor": "#2a2a2a",
+        "bgOpacity": 1,
+        "blur": false,
+        "glassStyle": "classic",
+        "rimOpacity": 0,
+        "dotColor": "#ffffff",
+        "previewLayout": "list",
+        "previewCardWidth": 200,
+        "previewRadius": 6,
+        "previewBgColor": "#2a2a2a",
+        "previewBgOpacity": 1,
+        "previewShowHeader": false
+    }
+}
